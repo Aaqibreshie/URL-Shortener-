@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify OTP</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #eef2f7;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+        color: #222;
+        margin-bottom: 30px;
+        max-width: 480px;
+      }
+
+      form {
+        background-color: white;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      label {
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+        color: #444;
+        align-self: flex-start;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 14px 12px;
+        border-radius: 8px;
+        border: 1.5px solid #ccc;
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+        transition: border-color 0.3s ease;
+        box-sizing: border-box;
+      }
+
+      input[type="text"]:focus {
+        border-color: #0077ff;
+        outline: none;
+        background-color: #e7f0ff;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px 0;
+        background-color: #0077ff;
+        color: white;
+        font-weight: 700;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #005bb5;
+      }
+
+      @media (max-width: 480px) {
+        form {
+          padding: 25px 20px;
+        }
+        h1 {
+          font-size: 1.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>
+      OTP has been sent to your email : <%=email %> please check your inbox
+    </h1>
+
+    <form action="/user/verifyotp" method="POST">
+      <input type="hidden" name="email" value="<%= email %>" />
+      <label for="otp">Enter OTP:</label>
+      <input type="text" id="otp" name="otp" required />
+      <button type="submit">Verify</button>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f7fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .container {
+        text-align: center;
+        width: 100%;
+        max-width: 420px;
+      }
+
+      h1 {
+        color: #333;
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+      }
+
+      form {
+        background-color: #ffffff;
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+      }
+
+      label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        margin-top: 15px;
+        color: #555;
+        font-size: 1.1rem;
+      }
+
+      input[type="text"],
+      input[type="file"],
+      input[type="password"] {
+        padding: 12px 10px;
+        border: 1.7px solid #cfd7df;
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+
+      input[type="text"]:focus,
+      input[type="file"]:focus,
+      input[type="password"]:focus {
+        border-color: #3a86ff;
+        outline: none;
+        background-color: #f0f6ff;
+      }
+
+      p[style*="color: red"] {
+        color: #d32f2f;
+        font-weight: 700;
+        margin: 10px 0 0 0;
+        text-align: center;
+      }
+
+      button {
+        margin-top: 25px;
+        background-color: #3a86ff;
+        color: white;
+        padding: 14px 0;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #265dba;
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          max-width: 100%;
+        }
+        form {
+          padding: 25px 20px;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup</title>
+  </head>
+
+  <body>
+    <div>
+      <h1>Signup</h1>
+      <p style="color: red"><% if (error) { %> <%= error %> <% } %></p>
+      <form
+        action="/user/createuser"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <label>Username</label>
+        <input type="text" name="username" />
+        <label>Email</label>
+        <input type="text" required name="email" />
+        <label>Password</label>
+        <input type="text" required name="password" />
+        <label>Profile Picture</label>
+        <input type="file" required name="profilePic" />
+
+        <button type="submit">Signup</button>
+      </form>
+    </div>
+  </body>
+</html>

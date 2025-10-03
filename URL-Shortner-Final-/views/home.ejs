@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+    <!-- <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: black;
+        color: white;
+      }
+      /* h1 {
+        text-align: center;
+        font-size: 40px;
+        margin-top: 50px;
+        color: white;
+        padding-bottom: 20px;
+      } */
+      h1 {
+        font-family: "Audiowide", cursive;
+        text-align: center;
+        font-size: 4rem;
+        margin-top: 50px;
+        margin-bottom: 30px;
+        padding-bottom: 10px;
+        background: linear-gradient(90deg, #00c6ff, #0072ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 0 5px rgba(0, 198, 255, 0.5);
+        letter-spacing: 2px;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        font-family: "Audiowide", cursive;
+        border: 1px solid #aaa;
+        padding: 14px 20px;
+        text-align: left;
+        font-size: 25px;
+        color: black;
+      }
+
+      th {
+        background-color: #f4f4f4;
+      }
+      a {
+        font-family: "Audiowide", cursive;
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 14px 20px;
+      }
+      a:hover {
+        color: blue;
+      }
+      button {
+        font-family: "Audiowide", cursive;
+        background-color: #4caf50;
+        color: white;
+        padding: 14px 20px;
+        margin: 8px 0;
+        border: none;
+        cursor: pointer;
+        width: 80%;
+        border-radius: 20px;
+        margin-left: 10%;
+      }
+      button:hover {
+        background-color: #45a049;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 12px 20px;
+        margin: 8px 0;
+        box-sizing: border-box;
+      }
+      input[type="submit"] {
+        background-color: #4caf50;
+        color: white;
+        padding: 14px 20px;
+        margin: 8px 0;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+      }
+      input[type="text"]:focus,
+      input[type="submit"]:focus {
+        background-color: #ddd;
+        outline: none;
+      }
+      p {
+        font-family: "Audiowide", cursive;
+        font-size: 20px;
+        margin-top: 20px;
+        text-align: center;
+        color: aliceblue;
+      }
+      #generatedUrl {
+        color: #4dffaf;
+        font-size: 1.5rem;
+        text-decoration: none;
+        transition: color 0.3s ease, text-shadow 0.3s ease;
+        text-shadow: 0 0 5px rgba(77, 255, 175, 0.5);
+      }
+      #generatedUrl:hover {
+        color: #ffffff;
+        text-decoration: underline;
+        text-shadow: 0 0 10px rgba(77, 255, 175, 0.8);
+      }
+      #originalUrl {
+        font-family: "Audiowide", cursive;
+        font-size: 30px;
+        margin-top: 20px;
+        text-align: center;
+        color: orange;
+      }
+      h2 {
+        text-align: center;
+        font-family: "Audiowide", cursive;
+        font-size: 2.5rem;
+        color: #0cd6cf;
+        margin-top: 60px;
+        margin-bottom: 30px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      #url {
+        font-family: "Audiowide", cursive;
+        font-size: 20px;
+        margin-top: 20px;
+        text-align: center;
+        color: #455ca0;
+        letter-spacing: 1px;
+        border-radius: 10px;
+      } -->
+    <!-- </style> -->
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f7fa; /* Light neutral background */
+        color: #333;
+        margin: 0;
+        min-height: 100vh;
+        padding: 20px 15px 40px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      h1 {
+        font-family: "Audiowide", cursive;
+        font-size: 3.2rem;
+        margin: 40px 0 30px 0;
+        color: #2980b9; /* calm blue accent */
+        text-align: center;
+        user-select: none;
+      }
+
+      form {
+        background-color: #fff;
+        border-radius: 12px;
+        max-width: 420px;
+        padding: 30px 35px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      label#originalUrl {
+        font-size: 1.18rem;
+        color: #2980b9;
+        margin-bottom: 16px;
+        font-family: "Audiowide", cursive;
+        letter-spacing: 0.7px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 14px 16px;
+        margin-bottom: 26px;
+        border: 1.7px solid #cfd7df;
+        border-radius: 8px;
+        font-size: 1.12rem;
+        color: #2c3e50;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease;
+      }
+
+      input[type="text"]:focus {
+        border-color: #2980b9;
+        background-color: #e6f2fb;
+        outline: none;
+      }
+
+      button,
+      input[type="submit"] {
+        font-family: "Audiowide", cursive;
+        background-color: #2980b9;
+        color: white;
+        padding: 16px 0;
+        border: none;
+        border-radius: 20px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 100%;
+        margin-bottom: 12px;
+        box-shadow: 0 3px 10px rgba(41, 128, 185, 0.4);
+      }
+
+      button:hover,
+      input[type="submit"]:hover {
+        background-color: #1f6391;
+        box-shadow: 0 6px 16px rgba(31, 99, 145, 0.5);
+      }
+
+      a {
+        font-family: "Audiowide", cursive;
+        color: #2980b9;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 2px 6px;
+        transition: color 0.3s ease;
+        word-break: break-word;
+      }
+
+      a:hover {
+        color: #5dade2;
+        text-decoration: underline;
+      }
+
+      #generatedUrl {
+        color: #27ae60;
+        font-size: 1.5rem;
+        text-decoration: none;
+        text-shadow: 0 0 6px rgba(39, 174, 96, 0.4);
+        transition: color 0.4s ease, text-shadow 0.4s ease;
+        display: inline-block;
+        margin-top: 12px;
+      }
+
+      #generatedUrl:hover {
+        color: #145a32;
+        text-shadow: 0 0 12px rgba(39, 174, 96, 0.8);
+        text-decoration: underline;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 96%;
+        margin: 50px auto 0;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12);
+        font-family: "Audiowide", cursive;
+      }
+
+      th,
+      td {
+        border: 1px solid #d6dbdf;
+        padding: 16px 24px;
+        font-size: 1.1rem;
+        text-align: left;
+        color: #34495e;
+        transition: background-color 0.2s ease;
+      }
+
+      th {
+        background-color: #2980b9;
+        color: white;
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      tr:hover td {
+        background-color: #d4e6f1;
+        color: #2c3e50;
+      }
+
+      h2 {
+        text-align: center;
+        font-family: "Audiowide", cursive;
+        font-size: 2rem;
+        color: #2980b9;
+        margin: 50px 0 30px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        user-select: none;
+      }
+
+      p {
+        font-family: "Audiowide", cursive;
+        font-size: 20px;
+        margin-top: 32px;
+        text-align: center;
+        color: #7f8c8d;
+        user-select: none;
+      }
+
+      #url {
+        font-family: "Audiowide", cursive;
+        font-size: 20px;
+        margin-top: 28px;
+        text-align: center;
+        color: #5d6d7e;
+        letter-spacing: 1px;
+        border-radius: 10px;
+      }
+
+      /* Responsive */
+      @media (max-width: 650px) {
+        h1 {
+          font-size: 2.4rem;
+          margin-top: 30px;
+        }
+        form {
+          max-width: 100%;
+          padding: 25px 20px;
+        }
+        table {
+          width: 98%;
+          font-size: 1rem;
+        }
+        th,
+        td {
+          padding: 12px 14px;
+          font-size: 1rem;
+        }
+        h2 {
+          font-size: 1.6rem;
+          margin: 40px 0 20px 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>URL Shortener</h1>
+
+    <% if (locals.shortId) { %>
+    <p>
+      URL Generated:
+      <a href="http://localhost:5000/url/<%= shortId %>" id="generatedUrl">
+        http://localhost:5000/url/<%= shortId %>
+      </a>
+    </p>
+    <% } %>
+
+    <!-- URL Form -->
+    <div>
+      <form method="POST" action="/url">
+        <label for="originalUrl" id="originalUrl">Enter Your Original URL</label
+        ><br />
+        <input
+          type="text"
+          name="originalUrl"
+          placeholder="https://example.com"
+          id="url"
+        />
+        <button type="submit">Generate</button>
+      </form>
+    </div>
+
+    <!-- Show all URLs -->
+    <% if (url && url.length > 0) { %>
+    <h2>All Shortened URLs</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Original URL</th>
+          <th>Shortened URL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% url.forEach(u => { %>
+        <tr>
+          <td>
+            <a href="<%= u.originalUrl %>" target="_blank"
+              ><%= u.originalUrl %></a
+            >
+          </td>
+          <td>
+            <a
+              href="http://localhost:5000/url/<%= u.shortId %>"
+              target="_blank"
+            >
+              http://localhost:5000/url/<%= u.shortId %>
+            </a>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } else { %>
+    <p>No URLs found yet.</p>
+    <% } %>
+  </body>
+</html>
